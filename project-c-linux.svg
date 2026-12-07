@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Placeholder thumbnail for C and Linux Systems project">
+  <defs>
+    <linearGradient id="thumbBg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#151a24" />
+      <stop offset="100%" stop-color="#0d1016" />
+    </linearGradient>
+    <radialGradient id="thumbBlue" cx="25%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#2d8cff" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#2d8cff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="thumbOrange" cx="80%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#ff6b2b" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ff6b2b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#thumbBg2)" />
+  <rect width="640" height="360" fill="url(#thumbBlue)" />
+  <rect width="640" height="360" fill="url(#thumbOrange)" />
+  <!-- Terminal Window Graphic -->
+  <rect x="190" y="92" width="260" height="140" rx="12" fill="#11151d" stroke="#2d8cff" stroke-opacity="0.55" stroke-width="2" />
+  <circle cx="212" cy="112" r="4.5" fill="#ff6b2b" />
+  <circle cx="228" cy="112" r="4.5" fill="#eab308" />
+  <circle cx="244" cy="112" r="4.5" fill="#2d8cff" />
+  <text x="212" y="152" font-family="monospace" font-size="15" fill="#5ca8ff">$ gcc lab.c -o lab</text>
+  <text x="212" y="178" font-family="monospace" font-size="15" fill="#a7b0c0">$ ./lab</text>
+  <text x="212" y="204" font-family="monospace" font-size="14" fill="#ff8a50">[fork / exec / wait]</text>
+  <text x="320" y="274" text-anchor="middle" font-family="monospace" font-size="14" fill="#a7b0c0">
+    C &bull; UBUNTU LINUX // THUMBNAIL PLACEHOLDER
+  </text>
+</svg>

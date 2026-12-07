@@ -1,0 +1,352 @@
+/* ==========================================================================
+   Home Page Styles — Hero, Highlights Strip, Skills & Projects Preview, CTA
+   ========================================================================== */
+
+/* 1. Hero Section */
+.hero {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.hero-title {
+  font-size: var(--text-4xl);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.hero-title-accent {
+  background: linear-gradient(120deg, var(--accent-orange-bright) 0%, var(--accent-blue-bright) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-intro {
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  color: var(--text-secondary);
+  max-width: 54ch;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* Profile Image Frame */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-frame {
+  position: relative;
+  width: min(340px, 100%);
+  aspect-ratio: 4 / 4.4;
+  border-radius: var(--radius-xl);
+  padding: 10px;
+  background: linear-gradient(145deg, rgba(255, 107, 43, 0.35), rgba(45, 140, 255, 0.35));
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), 0 0 40px rgba(45, 140, 255, 0.14);
+}
+
+.profile-frame-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--radius-xl) - 6px);
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-caption {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 21, 28, 0.92);
+  border: 1px solid var(--border-hover);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-card);
+}
+
+.profile-caption strong {
+  color: var(--accent-orange-bright);
+  font-weight: 600;
+}
+
+/* 2. Quick Highlights / Stats Strip */
+.highlights-section {
+  padding-block: 1.5rem 3.5rem;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.highlight-card {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: rgba(23, 27, 36, 0.72);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.highlight-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-accent-blue);
+}
+
+.highlight-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.highlight-value {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.highlight-meta {
+  font-size: var(--text-xs);
+  color: var(--accent-orange-bright);
+}
+
+/* 3. Core Skills Overview */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.skill-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 107, 43, 0.12);
+  border: 1px solid var(--border-accent-orange);
+  color: var(--accent-orange-bright);
+}
+
+.skill-icon--blue {
+  background: rgba(45, 140, 255, 0.12);
+  border-color: var(--border-accent-blue);
+  color: var(--accent-blue-bright);
+}
+
+.skill-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.skill-card h3 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.skill-card p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* 4. Featured Projects Preview */
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-header-row .section-header {
+  margin-bottom: 0;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent-blue-bright);
+}
+
+.project-status {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  color: var(--accent-orange-bright);
+  background: rgba(255, 107, 43, 0.12);
+  border: 1px solid var(--border-accent-orange);
+}
+
+.project-card h3 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin-top: 0.75rem;
+}
+
+.project-card p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* 5. Bottom CTA Banner */
+.cta-section {
+  padding-block: 2rem var(--section-py);
+}
+
+.cta-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: clamp(2rem, 5vw, 3.25rem);
+  background: linear-gradient(135deg, rgba(255, 107, 43, 0.12) 0%, rgba(23, 27, 36, 0.95) 45%, rgba(45, 140, 255, 0.14) 100%);
+  border: 1px solid var(--border-hover);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+}
+
+.cta-copy {
+  max-width: 56ch;
+}
+
+.cta-copy h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.cta-copy p {
+  color: var(--text-secondary);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .hero-visual {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .profile-frame {
+    width: min(280px, 100%);
+  }
+
+  .highlights-grid,
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .highlights-grid,
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-actions .btn-ghost {
+    width: auto;
+    flex: 1;
+  }
+}

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel &mdash; Fida Hussain Portfolio</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/widgets.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <!-- Softly Animated Blurred Glowing Gradient Background -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb ambient-orb--orange"></div>
+      <div class="ambient-orb ambient-orb--blue"></div>
+      <div class="ambient-orb ambient-orb--soft"></div>
+    </div>
+
+    <!-- Header & Connected Navigation -->
+    <header class="site-header">
+      <div class="container nav-container">
+        <a href="index.html" class="brand-logo" aria-label="Fida Hussain Home">
+          <span class="brand-mark">FH</span>
+          <span class="brand-text">Fida<span>.</span></span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav id="primary-nav" class="nav-menu" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="education.html" class="nav-link">Education</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="admin.html" class="nav-link nav-link--admin is-active" aria-current="page">Admin Panel</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="admin-toast" class="admin-toast" hidden>Saved!</div>
+
+    <main class="admin-main">
+      <div class="container">
+        <!-- Supabase Auth Login Gate -->
+        <section id="admin-auth-gate" class="card auth-card">
+          <span class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Supabase Protected Access
+          </span>
+          <h1 class="auth-title">Portfolio Admin Login</h1>
+          <p class="auth-subtitle">
+            Sign in to Supabase as <strong>itzberlin18@gmail.com</strong> to manage themes, projects, skills, education, contact links,
+            and JSON backups.
+          </p>
+
+          <form id="admin-login-form" class="admin-stack">
+            <div class="field">
+              <label for="admin-password-input">Password</label>
+              <input
+                type="password"
+                id="admin-password-input"
+                class="input"
+                placeholder="Enter password"
+                required
+              />
+            </div>
+            <p id="admin-login-error" style="color: #fca5a5; font-size: var(--text-xs); margin: 0" hidden>
+              Sign-in failed. Check your password and Supabase Auth setup.
+            </p>
+            <button type="submit" class="btn btn-primary">Unlock Admin Panel</button>
+          </form>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin-dashboard" class="admin-dashboard" hidden>
+          <div class="admin-topbar">
+            <div>
+              <span class="section-eyebrow">Content Management</span>
+              <h1>Portfolio Admin Panel</h1>
+            </div>
+            <div class="admin-topbar-actions">
+              <a href="index.html" class="btn btn-secondary">View Live Site</a>
+              <button type="button" id="admin-logout-btn" class="btn btn-ghost">Lock / Logout</button>
+            </div>
+          </div>
+
+          <div class="admin-tabs" role="tablist" aria-label="Admin Sections">
+            <button type="button" class="admin-tab is-active" data-tab="theme">Theme &amp; Colors</button>
+            <button type="button" class="admin-tab" data-tab="projects">Projects</button>
+            <button type="button" class="admin-tab" data-tab="about">About &amp; Status</button>
+            <button type="button" class="admin-tab" data-tab="skills">Skills</button>
+            <button type="button" class="admin-tab" data-tab="education">Education &amp; Certs</button>
+            <button type="button" class="admin-tab" data-tab="contacts">Contact &amp; Social</button>
+            <button type="button" class="admin-tab" data-tab="messages">Messages</button>
+            <button type="button" class="admin-tab" data-tab="faq">Chat Q&amp;A</button>
+            <button type="button" class="admin-tab" data-tab="backup">Backup &amp; Security</button>
+          </div>
+
+          <!-- TAB 1: Theme & Colors -->
+          <div class="admin-panel-section" data-panel="theme">
+            <div class="card admin-stack">
+              <div>
+                <h2>Built-in Dark Theme Presets</h2>
+                <p style="color: var(--text-secondary); font-size: var(--text-sm)">
+                  Choose a preset or customize primary and secondary accent colors. Changes apply
+                  across every page instantly.
+                </p>
+              </div>
+              <div id="theme-presets-grid" class="preset-grid"></div>
+
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="theme-primary-picker">Primary Accent Color</label>
+                  <div style="display: flex; align-items: center; gap: 0.75rem">
+                    <input type="color" id="theme-primary-picker" class="color-input" />
+                    <input type="text" id="theme-primary-hex" class="input" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="theme-secondary-picker">Secondary Accent Color</label>
+                  <div style="display: flex; align-items: center; gap: 0.75rem">
+                    <input type="color" id="theme-secondary-picker" class="color-input" />
+                    <input type="text" id="theme-secondary-hex" class="input" />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <button type="button" id="save-theme-btn" class="btn btn-primary">Save Theme Colors</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Projects Manager -->
+          <div class="admin-panel-section" data-panel="projects" hidden>
+            <div class="admin-stack">
+              <form id="project-editor-form" class="card admin-stack">
+                <h2 id="project-form-heading">Add / Edit Project</h2>
+                <input type="hidden" id="proj-edit-id" />
+
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="proj-title">Project Title</label>
+                    <input type="text" id="proj-title" class="input" required />
+                  </div>
+                  <div class="field">
+                    <label for="proj-category">Category (pick or type custom)</label>
+                    <input
+                      type="text"
+                      id="proj-category"
+                      class="input"
+                      list="proj-category-list"
+                      placeholder="Python &amp; Databases"
+                      required
+                    />
+                    <datalist id="proj-category-list">
+                      <option value="Python &amp; Databases"></option>
+                      <option value="C &amp; Linux Systems"></option>
+                    </datalist>
+                  </div>
+                </div>
+
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="proj-stack">Tech Stack (comma-separated)</label>
+                    <input type="text" id="proj-stack" class="input" placeholder="Python, Oracle SQL, CustomTkinter" required />
+                  </div>
+                  <div class="field">
+                    <label for="proj-github">GitHub URL</label>
+                    <input type="url" id="proj-github" class="input" placeholder="https://github.com/fh-baloch-se" required />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="proj-summary">Summary</label>
+                  <textarea id="proj-summary" class="textarea" required></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="proj-features">Key Features (one per line)</label>
+                  <textarea id="proj-features" class="textarea" placeholder="Feature 1&#10;Feature 2"></textarea>
+                </div>
+
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="proj-thumb-url">Thumbnail URL or DataURL</label>
+                    <input type="text" id="proj-thumb-url" class="input" placeholder="assets/images/project-python-db.svg" />
+                  </div>
+                  <div class="field">
+                    <label for="proj-thumb-file">Or Upload Thumbnail Image</label>
+                    <input type="file" id="proj-thumb-file" class="input" accept="image/*" />
+                  </div>
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="proj-show-home" checked />
+                  <span>Show on Home Page (Featured Projects Preview)</span>
+                </label>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem">
+                  <button type="submit" class="btn btn-primary">Save Project</button>
+                  <button type="button" id="proj-cancel-btn" class="btn btn-ghost">Clear Form</button>
+                </div>
+              </form>
+
+              <div class="card admin-stack">
+                <h2>Existing Projects (Reorder, Edit, or Delete)</h2>
+                <div id="admin-projects-list" class="item-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: About & Status -->
+          <div class="admin-panel-section" data-panel="about" hidden>
+            <form id="about-editor-form" class="card admin-stack">
+              <h2>About, Status &amp; Profile Image</h2>
+
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="about-name">Full Name</label>
+                  <input type="text" id="about-name" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="about-role-badge">Role Badge</label>
+                  <input type="text" id="about-role-badge" class="input" required />
+                </div>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="about-semester-status">Semester / Status Badge</label>
+                  <input type="text" id="about-semester-status" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="about-resume-url">Resume / CV Download Link (optional)</label>
+                  <input type="text" id="about-resume-url" class="input" placeholder="https://... or assets/resume.pdf" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="about-headline">Home Page Headline / Intro</label>
+                <textarea id="about-headline" class="textarea" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="about-bio-1">About Bio &mdash; Paragraph 1</label>
+                <textarea id="about-bio-1" class="textarea" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="about-bio-2">About Bio &mdash; Paragraph 2</label>
+                <textarea id="about-bio-2" class="textarea" required></textarea>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="field">
+                  <label for="about-profile-url">Profile Image URL or DataURL</label>
+                  <input type="text" id="about-profile-url" class="input" />
+                </div>
+                <div class="field">
+                  <label for="about-profile-file">Or Upload Profile Image</label>
+                  <input type="file" id="about-profile-file" class="input" accept="image/*" />
+                </div>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn-primary">Save About &amp; Status</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 4: Skills Manager -->
+          <div class="admin-panel-section" data-panel="skills" hidden>
+            <div class="admin-stack">
+              <form id="skill-category-form" class="card admin-stack">
+                <h2>Add / Edit Skill Category</h2>
+                <input type="hidden" id="skill-cat-edit-id" />
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="skill-cat-title">Category Title</label>
+                    <input type="text" id="skill-cat-title" class="input" required />
+                  </div>
+                  <div class="field">
+                    <label for="skill-cat-accent">Icon Accent</label>
+                    <select id="skill-cat-accent" class="select">
+                      <option value="orange">Glowing Orange</option>
+                      <option value="blue">Electric Blue</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="skill-cat-items">Skill Tags (comma-separated)</label>
+                  <textarea id="skill-cat-items" class="textarea" placeholder="Python, C, C++, SQL" required></textarea>
+                </div>
+                <div style="display: flex; gap: 0.75rem">
+                  <button type="submit" class="btn btn-primary">Save Category</button>
+                  <button type="button" id="skill-cat-cancel" class="btn btn-ghost">Clear</button>
+                </div>
+              </form>
+
+              <div class="card admin-stack">
+                <h2>Skill Categories</h2>
+                <div id="admin-skills-list" class="item-list"></div>
+              </div>
+
+              <form id="learning-editor-form" class="card admin-stack">
+                <h2>Currently Learning Items</h2>
+                <div id="admin-learning-inputs" class="admin-stack"></div>
+                <div style="display: flex; gap: 0.75rem">
+                  <button type="button" id="add-learning-btn" class="btn btn-secondary">+ Add Learning Item</button>
+                  <button type="submit" class="btn btn-primary">Save Currently Learning</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- TAB 5: Education & Certificates -->
+          <div class="admin-panel-section" data-panel="education" hidden>
+            <div class="admin-stack">
+              <form id="edu-formal-form" class="card admin-stack">
+                <h2>Add / Edit Degree or Diploma</h2>
+                <input type="hidden" id="edu-edit-id" />
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="edu-title">Degree / Diploma Title</label>
+                    <input type="text" id="edu-title" class="input" required />
+                  </div>
+                  <div class="field">
+                    <label for="edu-institution">Institution</label>
+                    <input type="text" id="edu-institution" class="input" required />
+                  </div>
+                </div>
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="edu-period">Dates / Period</label>
+                    <input type="text" id="edu-period" class="input" placeholder="2024 – 2028" required />
+                  </div>
+                  <div class="field">
+                    <label for="edu-status">Status</label>
+                    <input type="text" id="edu-status" class="input" placeholder="5th Semester / Completed" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="edu-desc">Description</label>
+                  <input type="text" id="edu-desc" class="input" />
+                </div>
+                <div style="display: flex; gap: 0.75rem">
+                  <button type="submit" class="btn btn-primary">Save Education</button>
+                  <button type="button" id="edu-cancel-btn" class="btn btn-ghost">Clear</button>
+                </div>
+              </form>
+
+              <div class="card admin-stack">
+                <h2>Degrees &amp; Diplomas</h2>
+                <div id="admin-edu-list" class="item-list"></div>
+              </div>
+
+              <form id="cert-form" class="card admin-stack">
+                <h2>Add / Edit Certificate</h2>
+                <input type="hidden" id="cert-edit-id" />
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="cert-provider">Provider (e.g. Coursera, DigiSkills.pk)</label>
+                    <input type="text" id="cert-provider" class="input" required />
+                  </div>
+                  <div class="field">
+                    <label for="cert-title">Certificate Title</label>
+                    <input type="text" id="cert-title" class="input" required />
+                  </div>
+                </div>
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="cert-date">Date / Year</label>
+                    <input type="text" id="cert-date" class="input" placeholder="Completed / 2025" />
+                  </div>
+                  <div class="field">
+                    <label for="cert-status">Status</label>
+                    <input type="text" id="cert-status" class="input" placeholder="Verified / Certified" />
+                  </div>
+                </div>
+                <div style="display: flex; gap: 0.75rem">
+                  <button type="submit" class="btn btn-primary">Save Certificate</button>
+                  <button type="button" id="cert-cancel-btn" class="btn btn-ghost">Clear</button>
+                </div>
+              </form>
+
+              <div class="card admin-stack">
+                <h2>Certificates</h2>
+                <div id="admin-certs-list" class="item-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 6: Contact & Social Links -->
+          <div class="admin-panel-section" data-panel="contacts" hidden>
+            <div class="admin-stack">
+              <form id="contact-link-form" class="card admin-stack">
+                <h2>Add / Edit Contact or Social Link</h2>
+                <input type="hidden" id="c-edit-id" />
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="c-label">Label (e.g. Email, WhatsApp, LinkedIn)</label>
+                    <input type="text" id="c-label" class="input" required />
+                  </div>
+                  <div class="field">
+                    <label for="c-icon">Icon</label>
+                    <select id="c-icon" class="select">
+                      <option value="email">Email</option>
+                      <option value="github">GitHub</option>
+                      <option value="linkedin">LinkedIn</option>
+                      <option value="whatsapp">WhatsApp</option>
+                      <option value="phone">Phone</option>
+                      <option value="globe">Website / Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="c-value">Display Value (e.g. itzberlin18@gmail.com)</label>
+                    <input type="text" id="c-value" class="input" required />
+                  </div>
+                  <div class="field">
+                    <label for="c-url">Target URL (mailto:, tel:, https://...)</label>
+                    <input type="text" id="c-url" class="input" required />
+                  </div>
+                </div>
+                <div style="display: flex; gap: 0.75rem">
+                  <button type="submit" class="btn btn-primary">Save Contact Link</button>
+                  <button type="button" id="c-cancel-btn" class="btn btn-ghost">Clear</button>
+                </div>
+              </form>
+
+              <div class="card admin-stack">
+                <h2>Active Contact &amp; Social Links</h2>
+                <div id="admin-contacts-list" class="item-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 7: Contact Form Inbox (Messages) -->
+          <div class="admin-panel-section" data-panel="messages" hidden>
+            <div class="card admin-stack">
+              <div>
+                <h2>Contact Form Inbox</h2>
+                <p style="color: var(--text-secondary); font-size: var(--text-sm)">
+                  Messages submitted from the Contact page are saved securely in the Supabase inbox.
+                </p>
+              </div>
+              <div id="admin-messages-list" class="item-list"></div>
+            </div>
+          </div>
+
+          <!-- TAB 8: Custom Chat Q&A -->
+          <div class="admin-panel-section" data-panel="faq" hidden>
+            <div class="admin-stack">
+              <form id="faq-editor-form" class="card admin-stack">
+                <h2>Add / Edit Chat Assistant Q&amp;A</h2>
+                <input type="hidden" id="faq-edit-id" />
+                <div class="admin-grid-2">
+                  <div class="field">
+                    <label for="faq-question">Question / Topic</label>
+                    <input type="text" id="faq-question" class="input" placeholder="e.g. Are you available for internships?" required />
+                  </div>
+                  <div class="field">
+                    <label for="faq-keywords">Match Keywords (comma-separated)</label>
+                    <input type="text" id="faq-keywords" class="input" placeholder="internship, intern, availability, remote" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="faq-answer">Assistant Reply</label>
+                  <textarea id="faq-answer" class="textarea" placeholder="Write the exact answer the chat assistant should give..." required></textarea>
+                </div>
+                <div style="display: flex; gap: 0.75rem">
+                  <button type="submit" class="btn btn-primary">Save Q&amp;A</button>
+                  <button type="button" id="faq-cancel-btn" class="btn btn-ghost">Clear</button>
+                </div>
+              </form>
+
+              <div class="card admin-stack">
+                <h2>Custom Chat Q&amp;A Entries</h2>
+                <div id="admin-faq-list" class="item-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 9: Backup, Reset & Security -->
+          <div class="admin-panel-section" data-panel="backup" hidden>
+            <div class="admin-grid-2">
+              <div class="card admin-stack">
+                <h2>JSON Backup &amp; Restore</h2>
+                <p style="color: var(--text-secondary); font-size: var(--text-sm)">
+                  Export all portfolio data to <code>portfolio-data.json</code> or import a saved
+                  backup file to restore everything.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem">
+                  <button type="button" id="export-json-btn" class="btn btn-primary">
+                    Export portfolio-data.json
+                  </button>
+                  <label class="btn btn-secondary" style="cursor: pointer">
+                    Import JSON Backup
+                    <input type="file" id="import-json-input" accept=".json,application/json" hidden />
+                  </label>
+                </div>
+                <div style="padding-top: 0.75rem; border-top: 1px solid var(--border-subtle)">
+                  <button type="button" id="reset-defaults-btn" class="btn btn-danger">
+                    Reset All Data to Defaults
+                  </button>
+                </div>
+              </div>
+
+              <form id="change-password-form" class="card admin-stack">
+                <h2>Change Admin Password</h2>
+                <p style="color: var(--text-secondary); font-size: var(--text-sm)">
+                  This updates the password for the signed-in Supabase admin account.
+                </p>
+                <div class="field">
+                  <label for="new-admin-pass">New Password (min 6 characters)</label>
+                  <input type="password" id="new-admin-pass" class="input" minlength="6" required />
+                </div>
+                <div class="field">
+                  <label for="confirm-admin-pass">Confirm New Password</label>
+                  <input type="password" id="confirm-admin-pass" class="input" minlength="6" required />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary">Update Password</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="brand-logo">
+              <span class="brand-mark">FH</span>
+              <span class="brand-text">Fida<span>.</span></span>
+            </a>
+            <p>
+              Fida Hussain &mdash; BS Software Engineering student at The Islamia University of
+              Bahawalpur (IUB).
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading" data-i18n="footer_nav">Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="skills.html">Skills</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="education.html">Education</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="admin.html">Admin Panel</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading" data-i18n="footer_connect">Connect</h3>
+            <ul class="footer-links" id="footer-connect-links">
+              <li><a href="mailto:itzberlin18@gmail.com">Email (itzberlin18@gmail.com)</a></li>
+              <li>
+                <a href="https://github.com/fh-baloch-se" target="_blank" rel="noopener noreferrer">
+                  GitHub (@fh-baloch-se)
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; <span id="current-year">2026</span> Fida Hussain. All rights reserved.</span>
+          <span>Built with clean HTML5, CSS3 &amp; Vanilla JS</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/store.js"></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/i18n.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/admin.js" defer></script>
+  </body>
+</html>
