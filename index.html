@@ -1,508 +1,405 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fida Hussain | Software Engineering Student, IUB | Portfolio</title>
-<meta name="description" content="Fida Hussain, BS Software Engineering student at The Islamia University of Bahawalpur. Python, Oracle SQL and C projects, and Operating Systems labs.">
-<link rel="canonical" href="https://fh-baloch-se.github.io/">
-<meta property="og:title" content="Fida Hussain | Software Engineering Portfolio">
-<meta property="og:description" content="Python, Oracle SQL and C projects by Fida Hussain, BS Software Engineering, IUB.">
-<meta property="og:type" content="website">
-<style>
-:root {
-  --bg: #070b14;
-  --bg-elevated: #0d1424;
-  --card: #111a2e;
-  --card-hover: #15213a;
-  --ink: #f1f5f9;
-  --mute: #94a3b8;
-  --line: rgba(56, 189, 248, 0.16);
-  --neon: #38bdf8;
-  --cyan: #22d3ee;
-  --glow: rgba(56, 189, 248, 0.25);
-}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fida Hussain — BS Software Engineering Student &amp; Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Fida Hussain, BS Software Engineering student at The Islamia University of Bahawalpur (IUB). Focused on Python backend development, Oracle SQL, and C/Linux systems programming."
+    />
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-body {
-  margin: 0;
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
-    radial-gradient(circle at 85% 30%, rgba(34, 211, 238, 0.06), transparent 40%);
-  color: var(--ink);
-  font: 16px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif;
-}
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/widgets.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <!-- Softly Animated Blurred Glowing Gradient Background -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb ambient-orb--orange"></div>
+      <div class="ambient-orb ambient-orb--blue"></div>
+      <div class="ambient-orb ambient-orb--soft"></div>
+    </div>
 
-a { color: var(--neon); text-decoration: none; transition: 0.2s ease; }
-a:hover { color: var(--cyan); }
-a:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+    <!-- Header & Connected Navigation -->
+    <header class="site-header">
+      <div class="container nav-container">
+        <a href="index.html" class="brand-logo" aria-label="Fida Hussain Home">
+          <span class="brand-mark">FH</span>
+          <span class="brand-text">Fida<span>.</span></span>
+        </a>
 
-.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
 
-h1, h2, h3 {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-/* Navbar */
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(7, 11, 20, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-}
-nav .wrap {
-  display: flex;
-  gap: 24px;
-  align-items: center;
-  padding-top: 14px;
-  padding-bottom: 14px;
-  overflow-x: auto;
-}
-nav b {
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin-right: auto;
-  white-space: nowrap;
-  color: #fff;
-  letter-spacing: 0.02em;
-}
-nav b span { color: var(--neon); }
-nav a {
-  color: var(--mute);
-  font-weight: 600;
-  font-size: 0.95rem;
-  white-space: nowrap;
-}
-nav a:hover { color: var(--neon); }
-
-/* Hero Section */
-header {
-  padding: 56px 0 68px;
-  border-bottom: 1px solid var(--line);
-}
-header .wrap {
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 44px;
-  align-items: center;
-}
-.badge {
-  display: inline-block;
-  padding: 5px 12px;
-  margin-bottom: 16px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  background: rgba(34, 211, 238, 0.1);
-  border: 1px solid rgba(34, 211, 238, 0.3);
-  border-radius: 999px;
-}
-h1 {
-  font-size: clamp(2.4rem, 5.5vw, 4.1rem);
-  font-weight: 800;
-  margin: 0 0 16px;
-  background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.lead {
-  font-size: 1.12rem;
-  color: var(--mute);
-  max-width: 44ch;
-  margin: 0 0 28px;
-}
-.btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 11px 22px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  color: var(--ink);
-  background: rgba(17, 26, 46, 0.8);
-  transition: all 0.25s ease;
-}
-.btn:hover {
-  border-color: var(--neon);
-  background: rgba(56, 189, 248, 0.12);
-  color: #fff;
-  transform: translateY(-2px);
-}
-.btn.solid {
-  background: linear-gradient(135deg, #38bdf8, #0284c7);
-  border-color: transparent;
-  color: #040812;
-  box-shadow: 0 0 22px var(--glow);
-}
-.btn.solid:hover {
-  box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
-  color: #040812;
-}
-
-/* Clean Rounded-Rectangle Portrait Card */
-.portrait {
-  justify-self: center;
-  width: min(100%, 300px);
-  padding: 8px;
-  background: linear-gradient(145deg, rgba(56, 189, 248, 0.45), rgba(17, 26, 46, 0.9));
-  border-radius: 24px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(56, 189, 248, 0.18);
-}
-.portrait img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center 18%;
-  border-radius: 18px;
-  background: #131c31;
-}
-
-/* Sections */
-section { padding: 56px 0 8px; }
-h2 {
-  font-size: 1.85rem;
-  font-weight: 800;
-  margin: 0 0 24px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #fff;
-}
-h2::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 26px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, var(--neon), #0284c7);
-  box-shadow: 0 0 12px var(--neon);
-}
-h3 { font-size: 1.35rem; font-weight: 700; margin: 0 0 6px; color: #fff; }
-p { margin: 0 0 14px; max-width: 72ch; color: #cbd5e1; }
-
-/* About Card */
-.about-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 26px 28px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
-.about-card p:last-child { margin-bottom: 0; }
-
-/* Skills Grid Cards */
-.skills {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin: 0;
-}
-.skills div {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px 20px;
-  transition: border-color 0.25s ease, transform 0.25s ease;
-}
-.skills div:hover {
-  border-color: rgba(56, 189, 248, 0.5);
-  transform: translateY(-2px);
-}
-.skills dt {
-  font-weight: 700;
-  color: var(--neon);
-  margin-bottom: 6px;
-  font-size: 0.98rem;
-}
-.skills dd { margin: 0; color: var(--mute); font-size: 0.95rem; }
-
-/* Project Cards */
-.proj {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 28px;
-  margin-bottom: 24px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.25s ease;
-}
-.proj:hover { border-color: rgba(56, 189, 248, 0.45); }
-.sub {
-  display: inline-block;
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 0.85rem;
-  color: var(--cyan);
-  background: rgba(34, 211, 238, 0.08);
-  border: 1px solid rgba(34, 211, 238, 0.22);
-  padding: 4px 10px;
-  border-radius: 6px;
-  margin-bottom: 18px;
-}
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 36px; }
-ul { margin: 0 0 16px; padding-left: 20px; color: #cbd5e1; }
-li { margin-bottom: 8px; }
-li::marker { color: var(--neon); }
-
-.repo-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  padding: 8px 14px;
-  border-radius: 8px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  margin-top: 4px;
-}
-.repo-link:hover {
-  background: rgba(56, 189, 248, 0.2);
-  border-color: var(--neon);
-}
-
-.shot { margin: 22px 0 0; }
-.shot img, .pair img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-figcaption { color: var(--mute); font-size: 0.88rem; margin-top: 8px; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
-.pair figure { margin: 0; }
-
-/* Labs List inside Card */
-.labs { list-style: none; padding: 0; }
-.labs li {
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-.labs li a { font-weight: 700; }
-
-/* Education Table Card */
-.edu {
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  margin: 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-}
-.edu dt, .edu dd {
-  margin: 0;
-  padding: 15px 20px;
-  border-bottom: 1px solid var(--line);
-}
-.edu dt:last-of-type, .edu dd:last-of-type { border-bottom: 0; }
-.edu dt {
-  font-weight: 700;
-  color: var(--neon);
-  background: rgba(56, 189, 248, 0.04);
-}
-.edu dd { color: #cbd5e1; }
-
-/* Contact Box */
-.contact {
-  background: linear-gradient(145deg, #111a2e, #0c172a);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  border-radius: 18px;
-  padding: 30px;
-  box-shadow: 0 0 30px rgba(56, 189, 248, 0.1);
-}
-.contact p { color: #e2e8f0; font-size: 1.05rem; margin-bottom: 20px; }
-
-footer {
-  padding: 40px 0 50px;
-  margin-top: 40px;
-  border-top: 1px solid var(--line);
-  color: var(--mute);
-  font-size: 0.92rem;
-  text-align: center;
-}
-
-/* Mobile Responsive */
-@media (max-width: 820px) {
-  header { padding: 36px 0 48px; }
-  header .wrap { grid-template-columns: 1fr; text-align: center; gap: 32px; }
-  .portrait { order: -1; width: min(72%, 250px); }
-  .lead { margin-left: auto; margin-right: auto; }
-  .btns { justify-content: center; }
-  .cols, .pair, .skills { grid-template-columns: 1fr; }
-  .proj { padding: 20px; }
-  .edu { grid-template-columns: 1fr; }
-  .edu dt { border-bottom: 0; padding-bottom: 4px; }
-  .edu dd { padding-top: 4px; }
-}
-</style>
-</head>
-<body>
-
-<nav aria-label="Main">
-  <div class="wrap">
-    <b>Fida<span>.</span>dev</b>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
-
-<header>
-  <div class="wrap">
-    <div>
-      <span class="badge">BS Software Engineering • IUB</span>
-      <h1>Fida Hussain</h1>
-      <p class="lead">Software Engineering student at IUB. I build database-backed Python applications and study how operating systems work in C.</p>
-      <div class="btns">
-        <a class="btn solid" href="#projects">See my projects</a>
-        <a class="btn" href="https://github.com/fh-baloch-se" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/fida-hussain-2282663b0/" target="_blank" rel="noopener">LinkedIn</a>
+        <nav id="primary-nav" class="nav-menu" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="education.html" class="nav-link">Education</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="admin.html" class="nav-link nav-link--admin">Admin Panel</a>
+        </nav>
       </div>
-    </div>
-    <div class="portrait">
-      <img src="images/fida-hussain.jpg" alt="Portrait of Fida Hussain">
-    </div>
-  </div>
-</header>
+    </header>
 
-<main class="wrap">
-  <section id="about">
-    <h2>About me</h2>
-    <div class="about-card">
-      <p>I am a fifth-semester BS Software Engineering student at The Islamia University of Bahawalpur (IUB), Department of Software Engineering, Faculty of Computing. I have hands-on experience in Python backend logic, relational database design in Oracle SQL, and system-level programming in C on Linux.</p>
-      <p>I focus on building practical, real-world software, from a forensic case-management system that links four database tables to terminal and desktop applications, and I publish and document my work on GitHub. I am currently strengthening my skills in Data Structures, Operating Systems, and algorithmic problem-solving.</p>
-    </div>
-  </section>
+    <main>
+      <!-- 1. Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span id="home-role-badge" class="badge reveal">
+              <span class="badge-dot" aria-hidden="true"></span>
+              BS Software Engineering Student &bull; IUB
+            </span>
 
-  <section id="skills">
-    <h2>Technical skills</h2>
-    <dl class="skills">
-      <div><dt>Programming languages</dt><dd>Python, C, C++, SQL, Assembly (x86/ARM basics)</dd></div>
-      <div><dt>Database and backend</dt><dd>Oracle Database 10g Express Edition, Oracle SQL Developer, cx_Oracle / python-oracledb, Relational Schema Design, ERD Modeling, SQL Joins and Constraints</dd></div>
-      <div><dt>Operating systems and tools</dt><dd>Ubuntu Linux, Windows, Git and GitHub, VS Code, PyCharm, MinGW-w64, CustomTkinter</dd></div>
-      <div><dt>Core CS concepts</dt><dd>Data Structures and Algorithms, Operating Systems (Process Control and File I/O), Theory of Automata, Software Requirements Engineering (IEEE 830)</dd></div>
-      <div><dt>Currently learning</dt><dd>Operating Systems (Process Control and CPU Scheduling), Data Structures and Algorithms (C, C++, Python)</dd></div>
-    </dl>
-  </section>
+            <h1 class="hero-title reveal reveal-delay-1">
+              Hi, I&rsquo;m <span class="hero-title-accent">Fida Hussain</span>
+            </h1>
 
-  <section id="projects">
-    <h2>Projects</h2>
+            <p id="home-headline" class="hero-intro reveal reveal-delay-2">
+              Software Engineering student at IUB. I build database-backed Python applications and
+              study how operating systems work in C.
+            </p>
 
-    <article class="proj">
-      <h3>Digital Forensics and Evidence Link System</h3>
-      <span class="sub">Python • Oracle Database 10g • SQL Developer • cx_Oracle • CustomTkinter</span>
-      <div class="cols">
-        <div>
-          <p><strong>Sole developer.</strong> Designed the 4-table Oracle SQL schema, SQL queries, Python backend, and CLI application (UI layer built with AI assistance).</p>
-          <p>A centralized criminal-investigation database application that replaces manual record-keeping by linking crime scenes, suspects, physical evidence and interview statements through relational foreign keys.</p>
+            <div id="home-hero-actions" class="hero-actions reveal reveal-delay-3">
+              <a href="projects.html" class="btn btn-primary">
+                <span data-i18n="hero_cta_projects">See My Projects</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+
+              <a
+                href="https://github.com/fh-baloch-se"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                  />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href="#linkedin-placeholder"
+                class="btn btn-ghost"
+                title="LinkedIn profile link (placeholder)"
+                aria-label="LinkedIn profile (placeholder link)"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                  />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal reveal-delay-2">
+            <div class="profile-frame">
+              <div class="profile-frame-inner">
+                <img
+                  id="home-profile-img"
+                  src="assets/images/profile-placeholder.svg"
+                  alt="Profile photo placeholder for Fida Hussain"
+                  class="profile-image"
+                />
+              </div>
+              <div class="profile-caption">
+                <strong>@fh-baloch-se</strong> &bull; IUB
+              </div>
+            </div>
+          </div>
         </div>
-        <ul>
-          <li>Four linked tables (Crime_Scene, Suspects, Evidence, Interviews) with primary and foreign key integrity.</li>
-          <li>Smart search by suspect name, CNIC, attire or scar mark, plus a full case report joined from all four tables.</li>
-          <li>Add, update and delete records without breaking foreign keys; case status, priority levels and summary statistics.</li>
-          <li>A terminal menu application and a CustomTkinter desktop GUI on the same database.</li>
-        </ul>
+      </section>
+
+      <!-- 2. Quick Highlights / Stats Strip -->
+      <section class="highlights-section" aria-label="Academic and Technical Highlights">
+        <div class="container">
+          <div class="highlights-grid">
+            <div class="highlight-card reveal">
+              <span class="highlight-label">Degree Program</span>
+              <span class="highlight-value">BS Software Engineering</span>
+              <span class="highlight-meta">2024 &ndash; 2028 &bull; IUB</span>
+            </div>
+
+            <div class="highlight-card reveal reveal-delay-1">
+              <span class="highlight-label">Backend &amp; Systems</span>
+              <span class="highlight-value">Python &amp; C / Linux</span>
+              <span class="highlight-meta">Applications &amp; OS Fundamentals</span>
+            </div>
+
+            <div class="highlight-card reveal reveal-delay-2">
+              <span class="highlight-label">Data &amp; Version Control</span>
+              <span class="highlight-value">Oracle SQL &amp; GitHub</span>
+              <span class="highlight-meta">Database-Backed Workflows</span>
+            </div>
+
+            <div class="highlight-card reveal reveal-delay-3">
+              <span class="highlight-label">Academic Focus</span>
+              <span class="highlight-value">Coursework &amp; Labs</span>
+              <span class="highlight-meta">The Islamia University of Bahawalpur</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3A. Core Skills Overview -->
+      <section class="section" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">Core Focus Areas</span>
+            <h2 id="skills-heading" class="section-title">What I Study &amp; Build</h2>
+            <p class="section-subtitle">
+              A focused foundation in backend development, relational databases, and low-level
+              systems programming.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="card skill-card reveal">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <h3>Python Backend</h3>
+              <p>
+                Building structured, database-backed Python applications and clean backend logic.
+              </p>
+            </article>
+
+            <article class="card skill-card reveal reveal-delay-1">
+              <div class="skill-icon skill-icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </div>
+              <h3>Oracle SQL</h3>
+              <p>
+                Designing relational schemas, writing SQL queries, and managing structured data.
+              </p>
+            </article>
+
+            <article class="card skill-card reveal reveal-delay-2">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <h3>C &amp; Linux Systems</h3>
+              <p>
+                Exploring memory, processes, and how operating systems work in C on Linux.
+              </p>
+            </article>
+
+            <article class="card skill-card reveal reveal-delay-3">
+              <div class="skill-icon skill-icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="18" r="3" />
+                  <circle cx="6" cy="6" r="3" />
+                  <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+                  <line x1="6" y1="9" x2="6" y2="21" />
+                </svg>
+              </div>
+              <h3>GitHub &amp; SE Work</h3>
+              <p>
+                Organizing student projects, lab exercises, and software engineering coursework.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3B. Featured Projects Preview -->
+      <section class="section" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div class="section-header">
+              <span class="section-eyebrow">Featured Work</span>
+              <h2 id="projects-heading" class="section-title">Projects Preview</h2>
+              <p class="section-subtitle">
+                Highlights from my Python backend, Oracle SQL, and C/Linux systems work. Select any
+                project to view full details.
+              </p>
+            </div>
+            <a href="projects.html" class="btn btn-secondary">
+              <span>View All Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+
+          <div id="home-projects-grid" class="projects-grid">
+            <a href="projects.html#digital-forensics" class="card project-card reveal">
+              <div>
+                <div class="project-slot-top">
+                  <span class="project-index">01 // PYTHON &amp; ORACLE SQL</span>
+                  <span class="project-status">Featured</span>
+                </div>
+                <h3>Digital Forensics and Evidence Link System</h3>
+                <p>
+                  Centralized 4-table Oracle SQL investigation database with Python backend, CLI
+                  menu app, and CustomTkinter GUI.
+                </p>
+              </div>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Oracle 10g</span>
+                <span class="tag">cx_Oracle</span>
+              </div>
+            </a>
+
+            <a href="projects.html#os-labs" class="card project-card reveal reveal-delay-1">
+              <div>
+                <div class="project-slot-top">
+                  <span class="project-index">02 // C &amp; UBUNTU LINUX</span>
+                  <span class="project-status">Coursework</span>
+                </div>
+                <h3>Operating Systems Labs</h3>
+                <p>
+                  Three Ubuntu Linux &amp; C labs covering 13 terminal commands, file system calls,
+                  and process management (fork, exec, wait).
+                </p>
+              </div>
+              <div class="project-tags">
+                <span class="tag">C</span>
+                <span class="tag">Ubuntu Linux</span>
+                <span class="tag">GCC</span>
+              </div>
+            </a>
+
+            <a href="projects.html#restaurant-management" class="card project-card reveal reveal-delay-2">
+              <div>
+                <div class="project-slot-top">
+                  <span class="project-index">03 // PYTHON 3 CLI</span>
+                  <span class="project-status">1st Semester</span>
+                </div>
+                <h3>Restaurant Management System</h3>
+                <p>
+                  Terminal-based ordering system with customer signup/login, item availability
+                  checks, and automatic 20% discount calculation.
+                </p>
+              </div>
+              <div class="project-tags">
+                <span class="tag">Python 3</span>
+                <span class="tag">Terminal App</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Call-to-Action Banner -->
+      <section class="cta-section" aria-label="Call to Action">
+        <div class="container">
+          <div class="cta-box reveal">
+            <div class="cta-copy">
+              <h2>Want to see more of my work or connect?</h2>
+              <p>
+                Explore my GitHub repositories, check out my academic journey at IUB, or reach out
+                directly.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a href="projects.html" class="btn btn-primary">See My Projects</a>
+              <a href="contact.html" class="btn btn-secondary">Contact Me</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="brand-logo">
+              <span class="brand-mark">FH</span>
+              <span class="brand-text">Fida<span>.</span></span>
+            </a>
+            <p>
+              Fida Hussain &mdash; BS Software Engineering student at The Islamia University of
+              Bahawalpur (IUB).
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="skills.html">Skills</a></li>
+              <li><a href="projects.html">Projects</a></li>
+              <li><a href="education.html">Education</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="admin.html">Admin Panel</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading" data-i18n="footer_connect">Connect</h3>
+            <ul class="footer-links" id="footer-connect-links">
+              <li><a href="mailto:itzberlin18@gmail.com">Email (itzberlin18@gmail.com)</a></li>
+              <li>
+                <a href="https://github.com/fh-baloch-se" target="_blank" rel="noopener noreferrer">
+                  GitHub (@fh-baloch-se)
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; <span id="current-year">2026</span> Fida Hussain. All rights reserved.</span>
+          <span>Built with clean HTML5, CSS3 &amp; Vanilla JS</span>
+        </div>
       </div>
-      <a class="repo-link" href="https://github.com/fh-baloch-se/Digital-Forensics-Evidence-Link-System" target="_blank" rel="noopener">View code, README &amp; docs on GitHub →</a>
-      <figure class="shot">
-        <img src="images/gui-smart-search.png" alt="Smart Search in the desktop GUI" loading="lazy">
-        <figcaption>Smart Search in the CustomTkinter desktop GUI.</figcaption>
-      </figure>
-    </article>
+    </footer>
 
-    <article class="proj">
-      <h3>Operating Systems Labs</h3>
-      <span class="sub">C • Ubuntu Linux • GCC • Bash</span>
-      <p>Three labs with code, screenshots and a short explanation for each one, all in one repository.</p>
-      <ul class="labs">
-        <li><a href="https://github.com/fh-baloch-se/Operating-Systems-Labs/tree/main/Lab_01_Linux_Commands" target="_blank" rel="noopener">Lab 01: Linux commands →</a> Thirteen terminal commands such as mkdir, cp, mv, rm and output redirection.</li>
-        <li><a href="https://github.com/fh-baloch-se/Operating-Systems-Labs/tree/main/Lab_02_System_Calls" target="_blank" rel="noopener">Lab 02: System calls →</a> Four programs using open, read, write, lseek and close, including a program that copies one line from a file into another.</li>
-        <li><a href="https://github.com/fh-baloch-se/Operating-Systems-Labs/tree/main/Lab_03_Process_Creation_and_Management" target="_blank" rel="noopener">Lab 03: Process creation and management →</a> Six programs on fork, exec, wait, zombie and orphan processes.</li>
-      </ul>
-      <a class="repo-link" href="https://github.com/fh-baloch-se/Operating-Systems-Labs" target="_blank" rel="noopener">Open all labs on GitHub →</a>
-      <div class="pair">
-        <figure>
-          <img src="images/lab2-all-sys-output.png" alt="Lab 2 combined program output" loading="lazy">
-          <figcaption>Lab 2: lseek, read and write in one program.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/lab3-fork-exec-output.png" alt="Lab 3 fork and exec output" loading="lazy">
-          <figcaption>Lab 3: a child process replaced by cat with exec.</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <article class="proj">
-      <h3>Restaurant Management System</h3>
-      <span class="sub">Python 3 • Terminal Application • 1st Semester Project</span>
-      <div class="cols">
-        <p>A terminal-based restaurant ordering system that handles customer signup and login, order taking and automatic bill calculation with a discount offer.</p>
-        <ul>
-          <li>Account creation and login with a password check that asks again on wrong credentials.</li>
-          <li>Menu with prices; orders by item name, with a clear message for items that are not available.</li>
-          <li>Automatic bill total, with a 20% discount when the bill reaches Rs. 1000.</li>
-        </ul>
-      </div>
-      <a class="repo-link" href="https://github.com/fh-baloch-se/Restaurant-Management-System" target="_blank" rel="noopener">View code &amp; README on GitHub →</a>
-      <div class="pair">
-        <figure>
-          <img src="images/restaurant-login.png" alt="Restaurant system signup, login and menu" loading="lazy">
-          <figcaption>Signup, login and menu.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/restaurant-bill.png" alt="Restaurant system order with 20% discount" loading="lazy">
-          <figcaption>Order with 20% discount applied.</figcaption>
-        </figure>
-      </div>
-    </article>
-  </section>
-
-  <section id="education">
-    <h2>Education and certifications</h2>
-    <dl class="edu">
-      <dt>Degree</dt><dd>BS in Software Engineering, The Islamia University of Bahawalpur (2024 – 2028)</dd>
-      <dt>Diploma</dt><dd>Diploma in Information Technology (DIT) and Office Management, Trade Testing Board Balochistan</dd>
-      <dt>Coursera</dt><dd>Crash Course on Python; Using Python to Interact with the Operating System; How to Design FB and IG Stories Using Canva</dd>
-      <dt>DigiSkills.pk</dt><dd>AI using Python; WordPress; Freelancing; Graphic Design; Virtual Assistant; ICT4All</dd>
-    </dl>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="contact">
-      <p>Open to feedback, collaboration and internship opportunities.</p>
-      <div class="btns">
-        <a class="btn solid" href="mailto:itzberlin18@gmail.com">itzberlin18@gmail.com</a>
-        <a class="btn" href="https://github.com/fh-baloch-se" target="_blank" rel="noopener">github.com/fh-baloch-se</a>
-        <a class="btn" href="https://www.linkedin.com/in/fida-hussain-2282663b0/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">Fida Hussain • BS Software Engineering • The Islamia University of Bahawalpur</div>
-</footer>
-
-</body>
+    <script src="js/store.js"></script>
+    <script src="js/i18n.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/site-sync.js" defer></script>
+    <script src="js/chat.js" defer></script>
+  </body>
 </html>
