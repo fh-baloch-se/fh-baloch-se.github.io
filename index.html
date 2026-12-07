@@ -23,6 +23,19 @@
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/widgets.css" />
     <link rel="stylesheet" href="css/home.css" />
+    <style>
+      .project-thumb {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: top left;
+        border-radius: 10px;
+        margin-bottom: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: #0f1218;
+      }
+    </style>
   </head>
   <body>
     <!-- Softly Animated Blurred Glowing Gradient Background -->
@@ -131,9 +144,10 @@
               <div class="profile-frame-inner">
                 <img
                   id="home-profile-img"
-                  src="assets/images/profile-placeholder.svg"
-                  alt="Profile photo placeholder for Fida Hussain"
+                  src="assets/images/profile.jpg"
+                  alt="Profile photo of Fida Hussain"
                   class="profile-image"
+                  onerror="this.onerror=null;this.src='assets/images/profile-placeholder.svg';"
                 />
               </div>
               <div class="profile-caption">
@@ -271,7 +285,14 @@
           <div id="home-projects-grid" class="projects-grid">
             <a href="projects.html#digital-forensics" class="card project-card reveal">
               <div>
-                <div class="project-slot-top">
+                <img
+                    src="assets/images/project-dfels-gui.png"
+                    alt="Smart Search screen of the Digital Forensics and Evidence Link System GUI"
+                    class="project-thumb"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='assets/images/project-python-db.svg';"
+                  />
+                  <div class="project-slot-top">
                   <span class="project-index">01 // PYTHON &amp; ORACLE SQL</span>
                   <span class="project-status">Featured</span>
                 </div>
@@ -290,7 +311,14 @@
 
             <a href="projects.html#os-labs" class="card project-card reveal reveal-delay-1">
               <div>
-                <div class="project-slot-top">
+                <img
+                    src="assets/images/project-os-lab3.png"
+                    alt="Terminal output of the fork and exec demo from OS Lab 3"
+                    class="project-thumb"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='assets/images/project-c-linux.svg';"
+                  />
+                  <div class="project-slot-top">
                   <span class="project-index">02 // C &amp; UBUNTU LINUX</span>
                   <span class="project-status">Coursework</span>
                 </div>
@@ -309,7 +337,14 @@
 
             <a href="projects.html#restaurant-management" class="card project-card reveal reveal-delay-2">
               <div>
-                <div class="project-slot-top">
+                <img
+                    src="assets/images/project-restaurant-bill.png"
+                    alt="Terminal output of the Restaurant Management System showing the discounted bill"
+                    class="project-thumb"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='assets/images/project-python-db.svg';"
+                  />
+                  <div class="project-slot-top">
                   <span class="project-index">03 // PYTHON 3 CLI</span>
                   <span class="project-status">1st Semester</span>
                 </div>
