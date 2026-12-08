@@ -6,9 +6,18 @@
   const normalize = (value) => String(value || "").toLocaleLowerCase().normalize("NFKC")
     .replace(/[؟?!.,،؛:()[\]{}<>"'`]/g, " ").replace(/\s+/g, " ").trim();
   const messages = {
-    greeting: { en: "Ask a question from the topics below.", ur: "نیچے دیے گئے موضوعات میں سے کوئی سوال پوچھیں۔" },
-    empty: { en: "No Q&A topics are available yet. Please use the Contact page.", ur: "ابھی کوئی سوال و جواب دستیاب نہیں۔ براہ کرم رابطہ صفحہ استعمال کریں۔" },
-    fallback: { en: "I couldn't find an answer to that. Please try one of the topics below or use the Contact page.", ur: "اس سوال کا جواب نہیں ملا۔ نیچے دیے گئے موضوعات میں سے کوئی سوال پوچھیں یا رابطہ صفحہ استعمال کریں۔" },
+    greeting: {
+      en: "Assalam-o-Alaikum! What would you like to know about Fida?",
+      ur: "السلام علیکم! آپ فدا کے بارے میں کیا جاننا چاہتے ہیں؟",
+    },
+    empty: {
+      en: "No topics are added yet. Please use the Contact page to get in touch.",
+      ur: "ابھی کوئی موضوع شامل نہیں کیا گیا۔ براہ کرم رابطہ صفحہ استعمال کریں۔",
+    },
+    fallback: {
+      en: "I don't have an answer for that yet. Try another keyword or reach out via the Contact page.",
+      ur: "اس کا جواب ابھی میرے پاس نہیں ہے۔ کوئی اور لفظ آزمائیں یا رابطہ صفحہ کے ذریعے پوچھیں۔",
+    },
   };
   const text = (key) => isUrdu() ? messages[key].ur : messages[key].en;
   const buildReply = (query) => {
