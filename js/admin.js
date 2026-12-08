@@ -14,6 +14,7 @@
   const authGate = document.getElementById("admin-auth-gate");
   const dashboard = document.getElementById("admin-dashboard");
   const loginForm = document.getElementById("admin-login-form");
+  const loginEmailInput = document.getElementById("admin-email-input");
   const loginInput = document.getElementById("admin-password-input");
   const loginError = document.getElementById("admin-login-error");
   const logoutBtn = document.getElementById("admin-logout-btn");
@@ -63,6 +64,7 @@
     sessionStorage.removeItem(SESSION_KEY);
     dashboard.hidden = true;
     authGate.hidden = false;
+    loginEmailInput.value = "";
     loginInput.value = "";
     loginError.hidden = true;
   };
@@ -71,11 +73,13 @@
     event.preventDefault();
     loginError.hidden = true;
     try {
-      await Supabase.signIn(loginInput.value);
+      await Supabase.signIn(loginEmailInput.value.trim(), loginInput.value);
       sessionStorage.setItem(SESSION_KEY, "1");
+      loginEmailInput.value = "";
       loginInput.value = "";
       await unlockDashboard();
     } catch (error) {
+      loginInput.value = "";
       loginError.textContent = error.message || "Sign-in failed. Check your password and Supabase Auth setup.";
       loginError.hidden = false;
     }
@@ -816,29 +820,36 @@
   };
 
   if (adminMessagesList) {
-    adminMessagesList.addEventListener("click", (event) => {
+    adminMessagesList.addEventListener("click", async (event) => {
       const btn = event.target.closest("button[data-action]");
       if (!btn) return;
-      const id = btn.closest(".item-row").dataset.id;
+      const row = btn.closest(".item-row");
+      if (!row) return;
+      const id = row.dataset.id;
       const data = Store.getData();
-      const idx = (data.messages || []).findIndex((m) => m.id === id);
+      const idx = (data.messages || []).findIndex((m) => String(m.id) === id);
       if (idx < 0) return;
-
-      if (btn.dataset.action === "toggle-read") {
-        const nextRead = !data.messages[idx].read;
-        Supabase.updateMessage(id, nextRead).then(async () => {
+      btn.disabled = true;
+      try {
+        if (btn.dataset.action === "toggle-read") {
+          const nextRead = !data.messages[idx].read;
+          await Supabase.updateMessage(id, nextRead);
           await Supabase.loadMessages();
           renderMessagesTab();
           showToast(nextRead ? "Marked as read" : "Marked as unread");
-        }).catch((error) => showToast(error.message, true));
-        return;
+          return;
+        }
+        if (btn.dataset.action === "delete") {
+          await Supabase.deleteMessage(id);
+          await Supabase.loadMessages();
+          renderMessagesTab();
+          showToast("Message deleted!");
+        }
+      } catch (error) {
+        showToast(error.message || "Could not update this message.", true);
+      } finally {
+        if (btn.isConnected) btn.disabled = false;
       }
-
-      Supabase.deleteMessage(id).then(async () => {
-        await Supabase.loadMessages();
-        renderMessagesTab();
-        showToast("Message deleted!");
-      }).catch((error) => showToast(error.message, true));
     });
   }
 

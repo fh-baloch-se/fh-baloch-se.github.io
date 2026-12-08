@@ -26,6 +26,7 @@
         return `
           <li>
             <a href="${escapeHtml(c.url)}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+              <span class="footer-contact-icon" aria-hidden="true">${window.PortfolioContactIcons?.[c.icon] || window.PortfolioContactIcons?.globe || ""}</span>
               ${escapeHtml(c.label)} (${escapeHtml(c.value)})
             </a>
           </li>

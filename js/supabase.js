@@ -89,11 +89,13 @@
     if (Array.isArray(rows) && rows[0]?.data && Store) Store.saveData(rows[0].data);
   }
 
-  async function signIn(password) {
+  async function signIn(email, password) {
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+    if (normalizedEmail !== ADMIN_EMAIL) throw new Error("This email is not authorized for the portfolio admin account.");
     const response = await fetch(`${URL}/auth/v1/token?grant_type=password`, {
       method: "POST",
       headers: { apikey: PUBLISHABLE_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ email: ADMIN_EMAIL, password }),
+      body: JSON.stringify({ email: normalizedEmail, password }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.msg || data.message || data.error_description || "Login failed.");
@@ -144,13 +146,19 @@
   }
 
   async function updateMessage(id, read) {
-    await request(`/rest/v1/messages?id=eq.${encodeURIComponent(id)}`, {
-      method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ read }),
+    const rows = await request(`/rest/v1/messages?id=eq.${encodeURIComponent(id)}&select=id,read`, {
+      method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify({ read }),
     }, true);
+    if (!Array.isArray(rows) || !rows.length) throw new Error("Message was not updated. Check the Supabase messages table permissions and row policies.");
+    return rows[0];
   }
 
   async function deleteMessage(id) {
-    await request(`/rest/v1/messages?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" }, true);
+    const rows = await request(`/rest/v1/messages?id=eq.${encodeURIComponent(id)}&select=id`, {
+      method: "DELETE", headers: { Prefer: "return=representation" },
+    }, true);
+    if (!Array.isArray(rows) || !rows.length) throw new Error("Message was not deleted. Check the Supabase messages table permissions and row policies.");
+    return rows[0];
   }
 
   async function uploadImage(file) {

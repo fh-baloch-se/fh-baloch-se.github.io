@@ -74,12 +74,13 @@
             Supabase Protected Access
           </span>
           <h1 class="auth-title">Portfolio Admin Login</h1>
-          <p class="auth-subtitle">
-            Sign in to Supabase as <strong>itzberlin18@gmail.com</strong> to manage themes, projects, skills, education, contact links,
-            and JSON backups.
-          </p>
+          <p class="auth-subtitle">Sign in to manage your portfolio content.</p>
 
           <form id="admin-login-form" class="admin-stack">
+            <div class="field">
+              <label for="admin-email-input">Email</label>
+              <input type="email" id="admin-email-input" class="input" placeholder="Enter email" autocomplete="username" required />
+            </div>
             <div class="field">
               <label for="admin-password-input">Password</label>
               <input
@@ -87,6 +88,7 @@
                 id="admin-password-input"
                 class="input"
                 placeholder="Enter password"
+                autocomplete="current-password"
                 required
               />
             </div>
@@ -436,7 +438,13 @@
                       <option value="linkedin">LinkedIn</option>
                       <option value="whatsapp">WhatsApp</option>
                       <option value="phone">Phone</option>
-                      <option value="globe">Website / Other</option>
+                      <option value="instagram">Instagram</option>
+                      <option value="facebook">Facebook</option>
+                      <option value="x">X / Twitter</option>
+                      <option value="youtube">YouTube</option>
+                      <option value="fiverr">Fiverr</option>
+                      <option value="upwork">Upwork</option>
+                      <option value="website">Website / Portfolio</option>
                     </select>
                   </div>
                 </div>
@@ -609,6 +617,8 @@
     <script src="js/supabase.js" defer></script>
     <script src="js/i18n.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/site-sync.js" defer></script>
+    <script src="js/contact.js" defer></script>
     <script src="js/admin.js" defer></script>
   </body>
 </html>
