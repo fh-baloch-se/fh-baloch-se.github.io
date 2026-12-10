@@ -78,9 +78,10 @@ module.exports = async function handler(req, res) {
     });
 
     if (!upstream.ok) {
-      console.error("Gemini request failed with status", upstream.status);
-      return reply(res, upstream.status === 429 ? 429 : 502, { error: "AI reply is temporarily unavailable." });
-    }
+        const errDetail = await upstream.text().catch(() => "");
+        console.error("Gemini request failed:", upstream.status, errDetail);
+        return reply(res, upstream.status === 429 ? 429 : 502, { error: "AI reply is temporarily unavailable." });
+      }
     const result = await upstream.json();
     const answer = result?.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
     if (!answer) return reply(res, 502, { error: "AI returned no answer." });
