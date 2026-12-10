@@ -40,10 +40,17 @@ module.exports = async function handler(req, res) {
     return reply(res, 400, { error: "Please send a question under 700 characters." });
   }
 
-  const model = String(process.env.GEMINI_MODEL).trim();
-  if (!/^[A-Za-z0-9._-]{1,100}$/.test(model)) {
+  const primaryModel = String(process.env.GEMINI_MODEL).trim();
+  if (!/^[A-Za-z0-9._-]{1,100}$/.test(primaryModel)) {
     return reply(res, 500, { error: "AI model configuration is invalid." });
   }
+
+  const models = [
+    primaryModel,
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.8-flash",
+  ].filter((m, i, arr) => m && arr.indexOf(m) === i);
 
   const faqs = Array.isArray(body.faqs) ? body.faqs.slice(0, MAX_FAQ_ITEMS).map((faq) => ({
     question: String(faq?.question || "").slice(0, 180),
@@ -51,6 +58,7 @@ module.exports = async function handler(req, res) {
     answer: String(faq?.answer || "").slice(0, 1000),
     lang: String(faq?.lang || "").slice(0, 12),
   })).filter((faq) => faq.question && faq.answer) : [];
+
   const requestedLanguage = body.language === "ur" ? "Urdu" : "English";
   const instructions = [
     "You are the portfolio assistant for Fida Hussain.",
@@ -66,47 +74,61 @@ module.exports = async function handler(req, res) {
     generationConfig: { temperature: 0.35, maxOutputTokens: 300 },
   });
 
-  // Gemini can occasionally take longer or briefly return 503 under load.
-  // Make one bounded retry, while keeping total wait below the browser timeout.
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    try {
-      const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY,
-        },
-        body: requestBody,
-        signal: controller.signal,
-      });
+  let lastStatus = 502;
 
-      if (upstream.status === 503 && attempt === 1) {
-        await new Promise((resolve) => setTimeout(resolve, 800));
-        continue;
+  for (const model of models) {
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      try {
+        const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": process.env.GEMINI_API_KEY,
+          },
+          body: requestBody,
+          signal: controller.signal,
+        });
+
+        if (upstream.status === 503 && attempt === 1) {
+          await new Promise((resolve) => setTimeout(resolve, 800));
+          continue;
+        }
+
+        if (!upstream.ok) {
+          lastStatus = upstream.status;
+          const detail = await upstream.text().catch(() => "");
+          console.error("Gemini request failed:", model, upstream.status, detail);
+          if ([404, 429, 503].includes(upstream.status)) {
+            break; // Agla backup model try karega
+          }
+          return reply(res, 502, { error: "AI reply is temporarily unavailable." });
+        }
+
+        const result = await upstream.json();
+        const answer = result?.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
+        if (!answer) {
+          lastStatus = 502;
+          break; // Khali jawab par agla model try karega
+        }
+        return reply(res, 200, { answer: answer.slice(0, 3000) });
+      } catch (error) {
+        if (attempt === 1 && (error?.name === "AbortError" || error instanceof TypeError)) {
+          await new Promise((resolve) => setTimeout(resolve, 800));
+          continue;
+        }
+        const timedOut = error?.name === "AbortError";
+        lastStatus = timedOut ? 504 : 502;
+        console.error(timedOut ? `Gemini request timed out (${model}).` : `Gemini request failed (${model}).`);
+        break; // Timeout ya network error par agla model try karega
+      } finally {
+        clearTimeout(timeout);
       }
-     if (!upstream.ok) {
-        const detail = await upstream.text().catch(() => "");
-        console.error("Gemini request failed:", upstream.status, detail);
-        return reply(res, upstream.status === 429 || upstream.status === 503 ? upstream.status : 502, { error: "AI reply is temporarily unavailable." });
-      }
-      const result = await upstream.json();
-      const answer = result?.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
-      if (!answer) return reply(res, 502, { error: "AI returned no answer." });
-      return reply(res, 200, { answer: answer.slice(0, 3000) });
-    } catch (error) {
-      if (attempt === 1 && (error?.name === "AbortError" || error instanceof TypeError)) {
-        await new Promise((resolve) => setTimeout(resolve, 800));
-        continue;
-      }
-      const timedOut = error?.name === "AbortError";
-      console.error(timedOut ? "Gemini request timed out." : "Gemini request failed.");
-      return reply(res, timedOut ? 504 : 502, { error: "AI reply is temporarily unavailable." });
-    } finally {
-      clearTimeout(timeout);
     }
   }
 
-  return reply(res, 502, { error: "AI reply is temporarily unavailable." });
+  return reply(res, lastStatus === 429 || lastStatus === 503 || lastStatus === 504 ? lastStatus : 502, {
+    error: "AI reply is temporarily unavailable.",
+  });
 };
