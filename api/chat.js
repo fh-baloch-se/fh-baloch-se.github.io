@@ -86,8 +86,9 @@ module.exports = async function handler(req, res) {
         await new Promise((resolve) => setTimeout(resolve, 800));
         continue;
       }
-      if (!upstream.ok) {
-        console.error("Gemini request failed with status", upstream.status);
+     if (!upstream.ok) {
+        const detail = await upstream.text().catch(() => "");
+        console.error("Gemini request failed:", upstream.status, detail);
         return reply(res, upstream.status === 429 || upstream.status === 503 ? upstream.status : 502, { error: "AI reply is temporarily unavailable." });
       }
       const result = await upstream.json();
