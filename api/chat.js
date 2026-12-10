@@ -60,37 +60,52 @@ module.exports = async function handler(req, res) {
     "Do not invent personal details, skills, qualifications, links, or contact information.",
   ].join(" ");
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
-  try {
-    const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": process.env.GEMINI_API_KEY,
-      },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: instructions }] },
-        contents: [{ role: "user", parts: [{ text: `Portfolio FAQ data (JSON): ${JSON.stringify(faqs)}\n\nVisitor question: ${question}` }] }],
-        generationConfig: { temperature: 0.35, maxOutputTokens: 300 },
-      }),
-      signal: controller.signal,
-    });
+  const requestBody = JSON.stringify({
+    systemInstruction: { parts: [{ text: instructions }] },
+    contents: [{ role: "user", parts: [{ text: `Portfolio FAQ data (JSON): ${JSON.stringify(faqs)}\n\nVisitor question: ${question}` }] }],
+    generationConfig: { temperature: 0.35, maxOutputTokens: 300 },
+  });
 
-    if (!upstream.ok) {
-        const errDetail = await upstream.text().catch(() => "");
-        console.error("Gemini request failed:", upstream.status, errDetail);
-        return reply(res, upstream.status === 429 ? 429 : 502, { error: "AI reply is temporarily unavailable." });
+  // Gemini can occasionally take longer or briefly return 503 under load.
+  // Make one bounded retry, while keeping total wait below the browser timeout.
+  for (let attempt = 1; attempt <= 2; attempt += 1) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": process.env.GEMINI_API_KEY,
+        },
+        body: requestBody,
+        signal: controller.signal,
+      });
+
+      if (upstream.status === 503 && attempt === 1) {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        continue;
       }
-    const result = await upstream.json();
-    const answer = result?.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
-    if (!answer) return reply(res, 502, { error: "AI returned no answer." });
-    return reply(res, 200, { answer: answer.slice(0, 3000) });
-  } catch (error) {
-    const timedOut = error?.name === "AbortError";
-    console.error(timedOut ? "Gemini request timed out." : "Gemini request failed.");
-    return reply(res, timedOut ? 504 : 502, { error: "AI reply is temporarily unavailable." });
-  } finally {
-    clearTimeout(timeout);
+      if (!upstream.ok) {
+        console.error("Gemini request failed with status", upstream.status);
+        return reply(res, upstream.status === 429 || upstream.status === 503 ? upstream.status : 502, { error: "AI reply is temporarily unavailable." });
+      }
+      const result = await upstream.json();
+      const answer = result?.candidates?.[0]?.content?.parts?.map((part) => part.text || "").join("").trim();
+      if (!answer) return reply(res, 502, { error: "AI returned no answer." });
+      return reply(res, 200, { answer: answer.slice(0, 3000) });
+    } catch (error) {
+      if (attempt === 1 && (error?.name === "AbortError" || error instanceof TypeError)) {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        continue;
+      }
+      const timedOut = error?.name === "AbortError";
+      console.error(timedOut ? "Gemini request timed out." : "Gemini request failed.");
+      return reply(res, timedOut ? 504 : 502, { error: "AI reply is temporarily unavailable." });
+    } finally {
+      clearTimeout(timeout);
+    }
   }
+
+  return reply(res, 502, { error: "AI reply is temporarily unavailable." });
 };

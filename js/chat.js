@@ -45,7 +45,7 @@
       lang: String(faq.lang || "").slice(0, 12),
     }));
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 18000);
+    const timeout = setTimeout(() => controller.abort(), 40000);
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
